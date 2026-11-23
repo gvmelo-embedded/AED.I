@@ -32,7 +32,36 @@ int LeiaUmNumero() {
     return ChaveLida;
     }
 
-TipoElem* ExibaFila(TipoElem* 
+
+//funçao imprimir
+TipoElem Imprime(TipoElem* inicio){
+    if (inicio!= NULL){
+        printf("%d->",inicio->chave);
+        Imprime(Inicio->prox);
+    }
+}
+
+TipoElem ImprimeInvertido(TipoElem* inicio){
+    if(inicio!=NULL){
+        ImprimeInvertido(inicio->prox);
+        printf("%d->",inicio->chave);
+    }
+}
+
+TipoElem InsereIncicio(TipoElem* inicio, TipoElem* novo){
+    if(inicio==NULL){
+        inicio=novo;
+    }
+    else{
+        novo->prox=inicio;
+        inicio=novo;
+    }
+    return inicio
+}
+
+
+
+//TipoElem* ExibaFila(TipoElem* 
     
 
 int main() {
