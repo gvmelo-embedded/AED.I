@@ -13,8 +13,6 @@ int buscarmenor(int vet[],int ind){
     return indm;
 }
 
-
-
 int vetnum[TAM]={0};
 int indvet=0;
 int indmenor;

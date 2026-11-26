@@ -30,6 +30,12 @@ void afastaecoloca(int vet[],int indnaoord, int posmenor) {
 }
 
 int main(){
+    int indleitura=0;
+    while(indleitura<TAM){
+        scanf("%d", &vetnum[indleitura]);
+        indleitura++;
+    }
+
     int indnaoord=0;
     while(indnaoord<TAM-1) {
         posmenor= buscamenor(vetnum,indnaoord,TAM);
@@ -38,8 +44,11 @@ int main(){
         }
         indnaoord++;
     }
-
-
+    int indexibir=0;
+    while(indexibir<TAM){
+        printf("%d \n",vetnum[indexibir]);
+        indexibir++;
+    }
 
 
 

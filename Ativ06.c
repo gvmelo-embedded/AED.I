@@ -34,11 +34,11 @@ int main() {
     printf("Digite uma sequencia de até %d numeros desordenados:\n",TAM);
 
     int vetnum[TAM]={0};
-    char continualendo='V';
+    int continualendo='1';
     while(ind<TAM && continualendo ) { //Leitura dos números dados pelo usuário 
         scanf("%d",&vetnum[ind]);
         if(vetnum[ind]==0) {
-            continualendo='F';
+            continualendo='0';
         }
         ind++;
         
