@@ -46,7 +46,7 @@ int main(){
     }
     int indexibir=0;
     while(indexibir<TAM){
-        printf("%d \n",vetnum[indexibir]);
+        printf("%d ",vetnum[indexibir]);
         indexibir++;
     }
 

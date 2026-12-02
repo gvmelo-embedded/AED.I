@@ -34,21 +34,21 @@ int LeiaUmNumero() {
 
 
 //funçao imprimir
-TipoElem Imprime(TipoElem* inicio){
+void Imprime(TipoElem* inicio){
     if (inicio!= NULL){
         printf("%d->",inicio->chave);
         Imprime(Inicio->prox);
     }
 }
 
-TipoElem ImprimeInvertido(TipoElem* inicio){
+void ImprimeInvertido(TipoElem* inicio){
     if(inicio!=NULL){
         ImprimeInvertido(inicio->prox);
         printf("%d->",inicio->chave);
     }
 }
 
-TipoElem InsereIncicio(TipoElem* inicio, TipoElem* novo){
+TipoElem* InsereIncicio(TipoElem* inicio, TipoElem* novo){
     if(inicio==NULL){
         inicio=novo;
     }
@@ -59,7 +59,27 @@ TipoElem InsereIncicio(TipoElem* inicio, TipoElem* novo){
     return inicio
 }
 
+TipoElem* AcharUltimo(TipoElem* atual){
+     if(atual==NULL){
+        return NULL;
+     }
+     if(atual->prox==NULL){
+        return atual;
+     }
+     return AcharUltimo(atual->prox);
+}
 
+TipoElem* InsereFim(TipoElem* inicio,TipoElem* novo){
+    TipoElem* ultimo;
+    if(inicio==NULL){
+        inicio=novo;
+    }
+    else{
+        ultimo=AcharUltimo(inicio);
+        ultimo->prox=novo;
+    }
+    return inicio;
+}
 
 //TipoElem* ExibaFila(TipoElem* 
     

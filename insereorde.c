@@ -11,42 +11,34 @@ TipoElem *outro=NULL; //Ponteiro de outro elemento
 TipoElem *ultimo=NULL; //Ponteiro do último elemento
 TipoElem *Anterior=NULL; //Ponteiro do elemento anterior
 
-TipoElem *BuscaMenorQue(TipoElem* inicio, TipoElem* novo){
+TipoElem *BuscaAnteriorMenor(TipoElem* inicio, TipoElem* novo){
     TipoElem* maior;
     if(inicio==NULL){
         return NULL;
     }
     maior=inicio->prox;
-    if(inicio->chave>novo->chave){
-        return NULL;
+    if(inicio->chave>=novo->chave){
+        return inicio;
     }
     if(maior!=NULL){
         if(maior->chave>novo->chave){
             return inicio;
         }
-        return BuscaMenorQue(inicio->prox,novo);
+        return BuscaAnteriorMenor(inicio->prox,novo);
     }
     return inicio;
 }
 
 TipoElem *InsereOrd(TipoElem *inicio, TipoElem* novo){
-    if(inicio==NULL){
-        inicio=novo;
-        return novo;
-    }
-    else{
-        TipoElem* Anterior= BuscaMenorQue(inicio,novo);
+        TipoElem* Anterior= BuscaAnteriorMenor(inicio,novo);
         if(Anterior==NULL){
+            return novo;
+        }
+        if (Anterior == Primeiro && Primeiro->chave >= Novo->chave){
             novo->prox=inicio;
-            inicio=novo;
-            return inicio;
+            return novo;
         }
-        if(Anterior->chave>novo->chave){
-            novo->prox=Anterior->prox;
-            Anterior->prox=novo;
-            return inicio;
-        }
-        Anterior->prox=inicio;
+        novo->prox=Anterior->prox;
+        Anterior->prox=novo;
         return inicio;
     }
-}
