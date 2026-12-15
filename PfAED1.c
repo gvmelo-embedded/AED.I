@@ -92,3 +92,87 @@ void Remove(TipoElem** Primeiro, TipoElem** Ultimo, int ChaveDeBusca){
         }
     }
 }
+
+
+// Lista Duplamente Encadeada
+TipoElem* BuscaVizinho(TipoElem* Atual, int ChaveBusca){
+    if(Atual==NULL){
+        return NULL;
+    }
+    if(Atual->prox==NULL){
+        return Atual;
+    }
+    if(ChaveBusca<=Atual->chave){
+        return Atual;
+    }
+    return BuscaVizinho(Atual->prox,ChaveBusca);
+}
+
+TipoElem* Insere(TipoElem *Primeiro, TipoElem* Novo){
+    TipoElem* Vizinho;
+    Vizinho=BuscaVizinho(Primeiro,Novo->chave);
+    if(Vizinho==NULL){
+        Novo->prox=NULL;
+        Novo->ant=NULL;
+        return Novo;
+    }
+    if(Novo->chave<=Vizinho->chave){
+        Novo->prox=Vizinho;
+        if(Vizinho->ant!=NULL){
+            Novo->ant=Vizinho->ant;
+            Vizinho->ant->prox=Novo;
+            Vizinho->ant=Novo;
+            return Primeiro;
+        }
+        if(Vizinho->ant==NULL){
+            Vizinho->ant=Novo;
+            return Novo;
+        }
+    }
+    if(Novo->chave>Vizinho->chave){
+        Novo->ant=Vizinho;
+        Novo->prox=Vizinho->prox;
+        Vizinho->prox=Novo;
+        return Primeiro;
+    }
+    return Primeiro;
+}
+
+TipoElem* Remove(TipoElem* Primeiro,int ChaveBuscada){
+    TipoElem* Vizinho;
+    TipoElem* Eliminado;
+    Vizinho=BuscaVizinho(Primeiro,ChaveBuscada);
+    if(Vizinho==NULL){ //lista vazia, ninguem eliminado
+        return Primeiro;
+    }
+
+    if (Vizinho->chave != ChaveBuscada) {
+        return Primeiro;
+    }
+
+    if(Vizinho==Primeiro/*Vizinho->ant==NULL*/){ //primeiro sera eliminado
+        if(Vizinho->chave==ChaveBuscada){ //o elemento e o vizinho
+            Eliminado=Vizinho;
+            Primeiro=Vizinho->prox;
+            Primeiro->ant=NULL;
+            if (Primeiro != NULL) { // Só ajusta o 'ant' se sobrou algum elemento na lista
+                Primeiro->ant = NULL;
+        }
+            free(Eliminado);
+            return Primeiro;
+        }
+    }
+    else if(Vizinho->prox==NULL){//o elemento e o ultimo
+        Eliminado=Vizinho;
+        Vizinho->ant->prox=NULL;
+        free(Eliminado);
+        return Primeiro;
+    }
+    else{ //removendo o elemento no meio da lista  
+        Eliminado=Vizinho;
+        Vizinho->ant->prox=Vizinho->prox;
+        Vizinho->prox->ant=Vizinho->ant;
+        free(Eliminado);
+        return Primeiro;
+    }
+}
