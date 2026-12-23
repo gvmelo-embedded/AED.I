@@ -176,3 +176,5 @@ TipoElem* Remove(TipoElem* Primeiro,int ChaveBuscada){
         return Primeiro;
     }
 }
+
+//passei com 10 na prova final
